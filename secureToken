@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+
+/**
+ * @title SecureToken
+ * @dev This token uses OpenZeppelin standards to minimize the risk of bugs and vulnerabilities.
+ */
+contract SecureToken is ERC20, ERC20Burnable, Ownable, ReentrancyGuard {
+    
+    /**
+     * @dev Constructor that mints the initial supply to the contract owner.
+     * @param initialSupply The amount of tokens to mint (before decimals).
+     */
+    constructor(uint256 initialSupply) ERC20("SecureToken", "STK") Ownable(msg.sender) {
+        // Minting the total supply to the owner's address upon deployment
+        _mint(msg.sender, initialSupply * 10 ** decimals());
+    }
+
+    /**
+     * @dev Example function protected by ReentrancyGuard.
+     * The nonReentrant modifier prevents re-entry attacks that could drain contract funds.
+     */
+    function secureAction() external nonReentrant {
+        // Your business logic goes here
+    }
+
+    /**
+     * @dev Allows the owner to mint more tokens.
+     * @param to The address that will receive the minted tokens.
+     * @param amount The amount of tokens to mint (including decimals).
+     */
+    function mint(address to, uint256 amount) public onlyOwner {
+        _mint(to, amount);
+    }
+}
